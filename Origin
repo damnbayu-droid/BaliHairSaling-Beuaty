@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bali Hair Salon & Beauty - Home Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .text-shadow-lg {
+            text-shadow: 0 4px 6px rgba(0,0,0,0.5), 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .text-shadow-xl {
+            text-shadow: 0 8px 12px rgba(0,0,0,0.6), 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        .animate-bounce-slow {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .modal-enter {
+            animation: modalEnter 0.3s ease-out;
+        }
+
+        @keyframes modalEnter {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .image-zoom {
+            transition: transform 0.5s ease;
+        }
+
+        .group:hover .image-zoom {
+            transform: scale(1.1);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-transparent {
+            background: transparent;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #f43f5e;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e11d48;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 nav-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="scissors" class="w-8 h-8 text-white nav-icon"></i>
+                    <span class="text-xl font-bold text-white nav-text">Bali Hair Salon</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="scrollToSection('home')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">Home</button>
+                    <button onclick="scrollToSection('services')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">Services</button>
+                    <button onclick="scrollToSection('packages')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">Packages</button>
+                    <button onclick="scrollToSection('products')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">Products</button>
+                    <button onclick="scrollToSection('about')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">About</button>
+                    <button onclick="scrollToSection('contact')" class="text-sm font-medium text-white/90 hover:text-rose-400 transition-colors">Contact</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6 text-white nav-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <button onclick="scrollToSection('home')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">Home</button>
+                <button onclick="scrollToSection('services')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">Services</button>
+                <button onclick="scrollToSection('packages')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">Packages</button>
+                <button onclick="scrollToSection('products')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">Products</button>
+                <button onclick="scrollToSection('about')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">About</button>
+                <button onclick="scrollToSection('contact')" class="block w-full text-left px-3 py-2 text-gray-700 hover:bg-rose-50 hover:text-rose-600 rounded-md">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?w=1920&q=80" alt="Salon Interior" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 text-shadow-xl tracking-tight">
+                Bali Hair Salon <span class="text-rose-400">and Beauty</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-4 font-light text-shadow-lg">
+                Professional Home Service Salon in Bali
+            </p>
+            <p class="text-lg text-white/80 mb-8 max-w-2xl mx-auto text-shadow-lg leading-relaxed">
+                Premium Hair, Facial, Nail & Beauty Services at Your Home in Canggu & Surrounding Areas
+            </p>
+            <button onclick="openHowItWorks()" class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:scale-105 shadow-2xl hover:shadow-rose-500/30 flex items-center gap-2 mx-auto">
+                Learn How <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Scroll Indicator - FIXED POSITION -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Luxury beauty treatments at your doorstep</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-grid">
+                <!-- Services will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Special Packages</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Curated beauty experiences for your perfect day</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="packages-grid">
+                <!-- Packages will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Premium Products</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Professional-grade products for home care</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="products-grid">
+                <!-- Products will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="About Us" class="rounded-2xl shadow-2xl w-full" />
+                    <div class="absolute -bottom-6 -right-6 bg-rose-500 text-white p-6 rounded-2xl shadow-xl">
+                        <div class="text-3xl font-bold">5+</div>
+                        <div class="text-sm">Years Experience</div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">About Us</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Bali Hair Salon and Beauty adalah layanan salon home service profesional di Canggu Bali yang menghadirkan pengalaman salon premium langsung ke rumah Anda.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Our team of experienced stylists and beauty professionals bring the luxury salon experience directly to your doorstep. Whether you're a local resident, expat, or visiting tourist, we provide world-class beauty services tailored to your needs.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-rose-100 p-3 rounded-lg">
+                                <i data-lucide="star" class="w-6 h-6 text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Premium Quality</h4>
+                                <p class="text-sm text-gray-600">Top-tier products only</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-rose-100 p-3 rounded-lg">
+                                <i data-lucide="home" class="w-6 h-6 text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Home Service</h4>
+                                <p class="text-sm text-gray-600">We come to you</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-rose-100 p-3 rounded-lg">
+                                <i data-lucide="clock" class="w-6 h-6 text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Flexible Hours</h4>
+                                <p class="text-sm text-gray-600">7 days a week</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="bg-rose-100 p-3 rounded-lg">
+                                <i data-lucide="heart" class="w-6 h-6 text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Personalized</h4>
+                                <p class="text-sm text-gray-600">Tailored to you</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Get in Touch</h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">We'd love to hear from you</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="bg-rose-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="phone" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Phone</h3>
+                    <p class="text-gray-400">+62 812-3456-7890</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-rose-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Email</h3>
+                    <p class="text-gray-400">hello@balihairsalon.com</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-rose-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Location</h3>
+                    <p class="text-gray-400">Canggu, Bali, Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="scissors" class="w-6 h-6 text-rose-500"></i>
+                        <span class="text-xl font-bold text-white">Bali Hair Salon</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        Professional home service salon bringing premium beauty experiences to your doorstep in Bali.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="scrollToSection('services')" class="hover:text-rose-500 transition-colors">Services</button></li>
+                        <li><button onclick="scrollToSection('packages')" class="hover:text-rose-500 transition-colors">Packages</button></li>
+                        <li><button onclick="scrollToSection('products')" class="hover:text-rose-500 transition-colors">Products</button></li>
+                        <li><button onclick="scrollToSection('about')" class="hover:text-rose-500 transition-colors">About Us</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Hair Styling</li>
+                        <li>Hair Coloring</li>
+                        <li>Facial Treatment</li>
+                        <li>Manicure & Pedicure</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-rose-500 hover:text-white transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-2 rounded-full hover:bg-rose-500 hover:text-white transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2026 Bali Hair Salon and Beauty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- How It Works Modal -->
+    <div id="how-it-works-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-900">How Our Home Service Works</h2>
+                    <button onclick="closeHowItWorks()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-bold text-lg">1</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Book Online</h3>
+                                <p class="text-gray-600 text-sm">Choose your service and preferred time slot through our easy booking system.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-bold text-lg">2</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">We Come to You</h3>
+                                <p class="text-gray-600 text-sm">Our professional team arrives at your location with all necessary equipment.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-bold text-lg">3</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Enjoy Premium Service</h3>
+                                <p class="text-gray-600 text-sm">Relax and enjoy salon-quality treatment in the comfort of your home.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-bold text-lg">4</div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-1">Easy Payment</h3>
+                                <p class="text-gray-600 text-sm">Pay securely via cash, transfer, or digital payment after service completion.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Home Service" class="rounded-2xl shadow-lg w-full" />
+                        <div class="absolute -bottom-4 -left-4 bg-rose-500 text-white p-4 rounded-xl shadow-lg">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                <span class="font-semibold">4.9/5 Rating</span>
+                            </div>
+                            <p class="text-sm text-rose-100">From 500+ happy clients</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-gray-50 rounded-xl">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="info" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-gray-600">
+                            <strong>Service Area:</strong> We currently serve Canggu, Berawa, Pererenan, Umalas, and Kerobokan areas. 
+                            Travel fees may apply for locations outside these areas. All our staff follow strict hygiene protocols 
+                            and bring sanitized equipment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Detail Modal -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter" id="service-modal-content">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter" id="product-modal-content">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- Booking Form Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Book Appointment</h2>
+                        <p id="booking-service-name" class="text-rose-600 font-medium"></p>
+                    </div>
+                    <button onclick="closeBookingForm()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <form class="space-y-4" onsubmit="submitBooking(event)">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Your name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="+62..." />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Location/Address</label>
+                        <textarea required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Your address in Bali..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                            <input type="date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+                            <select required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none">
+                                <option>Morning (9AM-12PM)</option>
+                                <option>Afternoon (12PM-4PM)</option>
+                                <option>Evening (4PM-8PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Special Requests</label>
+                        <textarea rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Any allergies or preferences..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl font-semibold transition-colors">
+                        Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Order Product</h2>
+                    <button onclick="closeOrderForm()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <form class="space-y-4" onsubmit="submitOrder(event)">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Your name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="+62..." />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Delivery Address</label>
+                        <textarea required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Your delivery address..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Product</label>
+                        <input type="text" id="order-product-name" readonly class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 text-gray-700" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                        <textarea rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent outline-none" placeholder="Any special instructions..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl font-semibold transition-colors">
+                        Submit Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const services = [
+            {
+                id: 'haircut',
+                title: 'Haircut & Styling',
+                description: 'Professional cuts and styles tailored to your face shape and lifestyle.',
+                fullDescription: 'Experience a transformative haircut with our expert stylists. We begin with a thorough consultation to understand your hair type, face shape, lifestyle, and personal style preferences. Using premium tools and techniques, we deliver precise cuts that enhance your natural beauty and are easy to maintain at home.',
+                duration: '45-60 minutes',
+                price: 'from 250K IDR',
+                priceRange: '250K - 450K IDR',
+                benefits: [
+                    'Personalized consultation with expert stylist',
+                    'Precision cutting techniques',
+                    'Styling tips and product recommendations',
+                    'Complimentary wash and blow-dry',
+                    'Maintenance guide provided'
+                ],
+                image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80',
+                icon: 'scissors'
+            },
+            {
+                id: 'coloring',
+                title: 'Hair Coloring',
+                description: 'Vibrant colors, balayage, highlights, and gray coverage using premium products.',
+                fullDescription: 'Transform your look with our premium hair coloring services. From subtle highlights to bold fashion colors, our colorists use top-tier ammonia-free products to achieve stunning, long-lasting results while maintaining hair health. We specialize in balayage, ombre, root touch-ups, and corrective coloring.',
+                duration: '2-3 hours',
+                price: 'from 500K IDR',
+                priceRange: '500K - 1.2M IDR',
+                benefits: [
+                    'Ammonia-free, hair-friendly color formulas',
+                    'Custom color mixing for perfect match',
+                    'Scalp protection treatment included',
+                    'Color maintenance guide provided',
+                    'Free color-refresh within 2 weeks'
+                ],
+                image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80',
+                icon: 'sparkles'
+            },
+            {
+                id: 'treatment',
+                title: 'Hair Treatment',
+                description: 'Deep conditioning, keratin treatments, and scalp care for healthy hair.',
+                fullDescription: 'Revitalize your hair with our intensive treatment options. Whether your hair is damaged from heat, coloring, or environmental factors, our customized treatments restore strength, shine, and manageability. We use salon-grade products with nourishing ingredients like keratin, argan oil, and collagen.',
+                duration: '60-90 minutes',
+                price: 'from 350K IDR',
+                priceRange: '350K - 800K IDR',
+                benefits: [
+                    'Deep penetration repair technology',
+                    'Immediate visible results',
+                    'Long-lasting protection (4-6 weeks)',
+                    'Scalp massage included for relaxation',
+                    'Home care recommendations'
+                ],
+                image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80',
+                icon: 'heart'
+            },
+            {
+                id: 'manicure',
+                title: 'Manicure & Pedicure',
+                description: 'Gel, acrylic, or natural nail care with premium polish brands.',
+                fullDescription: 'Indulge in our comprehensive nail care services. From classic manicures to long-lasting gel applications, our nail technicians ensure your hands and feet look impeccable. We prioritize hygiene with sterilized tools and use premium polishes from OPI, Gelish, and local organic brands.',
+                duration: '45-75 minutes',
+                price: 'from 200K IDR',
+                priceRange: '200K - 400K IDR',
+                benefits: [
+                    'Sterilized, single-use tools for hygiene',
+                    'Cuticle care and nail shaping',
+                    'Hand/foot massage included',
+                    'Long-lasting gel options available',
+                    'Nail art and designs available'
+                ],
+                image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80',
+                icon: 'sparkles'
+            },
+            {
+                id: 'facial',
+                title: 'Facial Treatment',
+                description: 'Rejuvenating facials, anti-aging treatments, and deep cleansing.',
+                fullDescription: 'Achieve glowing skin with our customized facial treatments. Our estheticians analyze your skin type and concerns to deliver targeted treatments using premium skincare brands. From deep cleansing to anti-aging therapies, we help you achieve and maintain radiant, healthy skin.',
+                duration: '60-90 minutes',
+                price: 'from 400K IDR',
+                priceRange: '400K - 900K IDR',
+                benefits: [
+                    'Skin analysis and personalized treatment',
+                    'Deep cleansing and exfoliation',
+                    'Anti-aging and hydration options',
+                    'Relaxing facial massage included',
+                    'Skincare routine consultation'
+                ],
+                image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80',
+                icon: 'user'
+            },
+            {
+                id: 'makeup',
+                title: 'Makeup Services',
+                description: 'Bridal makeup, special occasion looks, and makeup lessons.',
+                fullDescription: 'Look your best for any occasion with our professional makeup services. Our makeup artists are skilled in various styles from natural everyday looks to glamorous bridal makeup. We use high-end, long-lasting products that photograph beautifully and stay fresh throughout your event.',
+                duration: '60-120 minutes',
+                price: 'from 500K IDR',
+                priceRange: '500K - 1.5M IDR',
+                benefits: [
+                    'Premium, long-lasting makeup products',
+                    'Customized to your features and event',
+                    'Trials available for bridal bookings',
+                    'False lashes included',
+                    'Touch-up kit provided for brides'
+                ],
+                image: 'https://images.unsplash.com/photo-1522335789203-abd1c94e3b84?w=800&q=80',
+                icon: 'sparkles'
+            }
+        ];
+
+        const products = [
+            {
+                id: 'shampoo',
+                name: 'Argan Oil Shampoo',
+                description: 'Nourishing shampoo for dry and damaged hair.',
+                fullDescription: 'Our premium Argan Oil Shampoo is formulated with organic Moroccan argan oil, vitamin E, and keratin proteins. It gently cleanses while deeply nourishing dry, damaged, or color-treated hair. Free from sulfates, parabens, and silicones.',
+                price: '285K IDR',
+                image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80',
+                category: 'Hair Care',
+                benefits: [
+                    'Restores moisture and shine',
+                    'Repairs split ends',
+                    'Color-safe formula',
+                    'Sulfate and paraben free',
+                    'Suitable for daily use'
+                ],
+                usage: 'Apply to wet hair, massage into scalp, rinse thoroughly. Follow with conditioner.'
+            },
+            {
+                id: 'conditioner',
+                name: 'Keratin Repair Conditioner',
+                description: 'Intensive repair treatment for strengthening hair.',
+                fullDescription: 'Rebuild your hair\'s structure with our Keratin Repair Conditioner. Infused with hydrolyzed keratin, biotin, and natural oils, this intensive treatment penetrates the hair shaft to repair damage from heat styling and chemical treatments.',
+                price: '320K IDR',
+                image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=800&q=80',
+                category: 'Hair Care',
+                benefits: [
+                    'Rebuilds hair protein structure',
+                    'Reduces breakage by 80%',
+                    'Heat protection up to 230°C',
+                    'Detangles and smooths',
+                    'Lightweight, non-greasy formula'
+                ],
+                usage: 'After shampooing, apply from mid-lengths to ends. Leave 3-5 minutes, rinse.'
+            },
+            {
+                id: 'serum',
+                name: 'Midnight Recovery Serum',
+                description: 'Overnight hair repair serum with vitamins.',
+                fullDescription: 'Wake up to transformed hair with our Midnight Recovery Serum. This lightweight, non-greasy formula works overnight to repair damage, boost shine, and prevent frizz. Packed with lavender essential oil, vitamin B5, and silk proteins.',
+                price: '450K IDR',
+                image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80',
+                category: 'Treatment',
+                benefits: [
+                    'Overnight repair technology',
+                    'Zero greasiness or residue',
+                    'Calming lavender scent',
+                    'Protects against humidity',
+                    'Accelerates hair growth'
+                ],
+                usage: 'Apply 2-3 drops to damp or dry hair before bed. Style as usual in morning.'
+            },
+            {
+                id: 'nailkit',
+                name: 'Luxury Nail Care Kit',
+                description: 'Complete home manicure set with organic products.',
+                fullDescription: 'Maintain salon-perfect nails at home with our Luxury Nail Care Kit. Includes cuticle oil, nail strengthener, buffer block, crystal file, and our signature hand cream. All products are organic, cruelty-free, and beautifully packaged.',
+                price: '550K IDR',
+                image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=800&q=80',
+                category: 'Nail Care',
+                benefits: [
+                    'Complete 5-piece kit',
+                    '100% organic ingredients',
+                    'Travel-friendly sizes',
+                    'Beautiful gift packaging',
+                    'Suitable for all nail types'
+                ],
+                usage: 'Use cuticle oil daily, file weekly, apply strengthener as base coat.'
+            }
+        ];
+
+        const packages = [
+            {
+                id: 'basic',
+                name: 'Essential Package',
+                description: 'Perfect for regular maintenance and quick touch-ups.',
+                services: ['Haircut & Styling', 'Basic Manicure', 'Eyebrow Shaping'],
+                price: '550K IDR',
+                image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80',
+                popular: false
+            },
+            {
+                id: 'premium',
+                name: 'Premium Glow',
+                description: 'Complete transformation package for special occasions.',
+                services: ['Haircut & Color', 'Gel Manicure & Pedicure', 'Facial Treatment', 'Makeup Application'],
+                price: '1.8M IDR',
+                image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80',
+                popular: true
+            },
+            {
+                id: 'bridal',
+                name: 'Bridal Package',
+                description: 'Complete bridal preparation with trials and touch-ups.',
+                services: ['Bridal Hair Styling', 'Bridal Makeup (with trial)', 'Gel Manicure', 'Spa Pedicure', 'Facial Glow'],
+                price: '3.5M IDR',
+                image: 'https://images.unsplash.com/photo-1522335789203-abd1c94e3b84?w=800&q=80',
+                popular: false
+            }
+        ];
+
+        let currentService = null;
+        let currentProduct = null;
+
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            renderServices();
+            renderPackages();
+            renderProducts();
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                const navText = document.querySelectorAll('.nav-text');
+                const navIcons = document.querySelectorAll('.nav-icon');
+
+                if (window.scrollY > 50) {
+                    navbar.classList.remove('nav-transparent');
+                    navbar.classList.add('nav-scrolled');
+                    navText.forEach(el => el.classList.remove('text-white'));
+                    navText.forEach(el => el.classList.add('text-gray-900'));
+                    navIcons.forEach(el => el.classList.remove('text-white'));
+                    navIcons.forEach(el => el.classList.add('text-rose-500'));
+                } else {
+                    navbar.classList.add('nav-transparent');
+                    navbar.classList.remove('nav-scrolled');
+                    navText.forEach(el => el.classList.add('text-white'));
+                    navText.forEach(el => el.classList.remove('text-gray-900'));
+                    navIcons.forEach(el => el.classList.add('text-white'));
+                    navIcons.forEach(el => el.classList.remove('text-rose-500'));
+                }
+            });
+        });
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = services.map(service => `
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer group" onclick="openServiceModal('${service.id}')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover image-zoom" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="bg-rose-500/90 p-2 rounded-lg inline-flex mb-2">
+                                <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">${service.title}</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-2">${service.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-rose-600 font-semibold">${service.price}</span>
+                            <span class="text-sm text-gray-500 flex items-center gap-1">
+                                <i data-lucide="clock" class="w-4 h-4"></i> ${service.duration}
+                            </span>
+                        </div>
+                        <button class="w-full mt-4 bg-gray-900 text-white py-2 rounded-lg hover:bg-rose-500 transition-colors flex items-center justify-center gap-2">
+                            View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            grid.innerHTML = packages.map(pkg => `
+                <div class="relative rounded-2xl overflow-hidden ${pkg.popular ? 'ring-2 ring-rose-500 shadow-2xl scale-105' : 'shadow-lg'} hover:shadow-2xl transition-all duration-300 bg-white">
+                    ${pkg.popular ? '<div class="absolute top-0 right-0 bg-rose-500 text-white px-4 py-1 rounded-bl-lg font-semibold text-sm z-10">Most Popular</div>' : ''}
+                    <div class="relative h-56">
+                        <img src="${pkg.image}" alt="${pkg.name}" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="text-2xl font-bold text-white mb-1">${pkg.name}</h3>
+                            <p class="text-white/80 text-sm">${pkg.description}</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3 mb-6">
+                            ${pkg.services.map(s => `
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="w-5 h-5 text-rose-500 flex-shrink-0"></i>
+                                    <span>${s}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-3xl font-bold text-gray-900">${pkg.price}</span>
+                            <span class="text-sm text-gray-500">per session</span>
+                        </div>
+                        <button onclick="openBookingForm('${pkg.name}')" class="w-full py-3 rounded-lg font-semibold transition-all ${pkg.popular ? 'bg-rose-500 text-white hover:bg-rose-600 shadow-lg' : 'bg-gray-900 text-white hover:bg-rose-500'}">
+                            Order Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group" onclick="openProductModal('${product.id}')">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover image-zoom" />
+                        <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-xs font-semibold text-gray-700">
+                            ${product.category}
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 mb-1">${product.name}</h3>
+                        <p class="text-sm text-gray-600 mb-3 line-clamp-2">${product.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-rose-600">${product.price}</span>
+                            <button class="p-2 bg-gray-100 rounded-full hover:bg-rose-500 hover:text-white transition-colors">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openHowItWorks() {
+            document.getElementById('how-it-works-modal').classList.remove('hidden');
+            document.getElementById('how-it-works-modal').classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeHowItWorks() {
+            document.getElementById('how-it-works-modal').classList.add('hidden');
+            document.getElementById('how-it-works-modal').classList.remove('flex');
+        }
+
+        function openServiceModal(serviceId) {
+            currentService = services.find(s => s.id === serviceId);
+            const modal = document.getElementById('service-modal');
+            const content = document.getElementById('service-modal-content');
+
+            content.innerHTML = `
+                <div class="relative h-64">
+                    <img src="${currentService.image}" alt="${currentService.title}" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <button onclick="closeServiceModal()" class="absolute top-4 right-4 bg-white/20 backdrop-blur p-2 rounded-full text-white hover:bg-white/40 transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                    <div class="absolute bottom-4 left-6 text-white">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="bg-rose-500 p-2 rounded-lg">
+                                <i data-lucide="${currentService.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-sm font-medium bg-white/20 backdrop-blur px-3 py-1 rounded-full">
+                                ${currentService.duration}
+                            </span>
+                        </div>
+                        <h2 class="text-3xl font-bold">${currentService.title}</h2>
+                    </div>
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Starting from</p>
+                            <p class="text-3xl font-bold text-rose-600">${currentService.priceRange}</p>
+                        </div>
+                        <button onclick="bookService()" class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-xl font-semibold transition-colors flex items-center gap-2">
+                            <i data-lucide="calendar" class="w-5 h-5"></i>
+                            Book This Service
+                        </button>
+                    </div>
+
+                    <div class="prose max-w-none mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Description</h3>
+                        <p class="text-gray-600 leading-relaxed">${currentService.fullDescription}</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Benefits</h3>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${currentService.benefits.map(benefit => `
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                                    <span class="text-gray-700">${benefit}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl flex items-center gap-3">
+                        <i data-lucide="clock" class="w-5 h-5 text-gray-400"></i>
+                        <span class="text-sm text-gray-600">
+                            <strong>Duration:</strong> ${currentService.duration} | 
+                            <strong> Price:</strong> ${currentService.priceRange}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeServiceModal() {
+            document.getElementById('service-modal').classList.add('hidden');
+            document.getElementById('service-modal').classList.remove('flex');
+        }
+
+        function openProductModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('product-modal-content');
+
+            content.innerHTML = `
+                <div class="p-6 md:p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-sm text-rose-600 font-semibold">${currentProduct.category}</span>
+                            <h2 class="text-2xl font-bold text-gray-900 mt-1">${currentProduct.name}</h2>
+                        </div>
+                        <button onclick="closeProductModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <img src="${currentProduct.image}" alt="${currentProduct.name}" class="w-full h-64 object-cover rounded-xl" />
+                        <div class="flex flex-col justify-between">
+                            <div>
+                                <p class="text-gray-600 mb-4">${currentProduct.fullDescription}</p>
+                                <p class="text-3xl font-bold text-rose-600 mb-4">${currentProduct.price}</p>
+                            </div>
+                            <div class="space-y-3">
+                                <button onclick="openOrderForm()" class="w-full bg-rose-500 hover:bg-rose-600 text-white py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                    Submit Order
+                                </button>
+                                <button class="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-semibold transition-colors">
+                                    Order Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-6">
+                        <h3 class="font-bold text-gray-900 mb-3">Key Benefits</h3>
+                        <ul class="grid grid-cols-1 gap-2 mb-6">
+                            ${currentProduct.benefits.map(benefit => `
+                                <li class="flex items-center gap-2 text-gray-700">
+                                    <i data-lucide="check" class="w-4 h-4 text-rose-500"></i>
+                                    ${benefit}
+                                </li>
+                            `).join('')}
+                        </ul>
+
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-semibold text-gray-900 mb-2">How to Use</h4>
+                            <p class="text-sm text-gray-600">${currentProduct.usage}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.getElementById('product-modal').classList.remove('flex');
+        }
+
+        function openBookingForm(serviceName = '') {
+            closeServiceModal();
+            document.getElementById('booking-service-name').textContent = serviceName || (currentService ? currentService.title : '');
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.getElementById('booking-modal').classList.add('flex');
+        }
+
+        function closeBookingForm() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-modal').classList.remove('flex');
+        }
+
+        function openOrderForm() {
+            closeProductModal();
+            document.getElementById('order-product-name').value = currentProduct ? currentProduct.name : '';
+            document.getElementById('order-modal').classList.remove('hidden');
+            document.getElementById('order-modal').classList.add('flex');
+        }
+
+        function closeOrderForm() {
+            document.getElementById('order-modal').classList.add('hidden');
+            document.getElementById('order-modal').classList.remove('flex');
+        }
+
+        function bookService() {
+            openBookingForm(currentService ? currentService.title : '');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            alert('Booking submitted! We will contact you shortly.');
+            closeBookingForm();
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            alert('Order submitted! We will contact you for confirmation.');
+            closeOrderForm();
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('mobile-menu').classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close modals on backdrop click
+        window.onclick = function(event) {
+            if (event.target.id === 'how-it-works-modal') closeHowItWorks();
+            if (event.target.id === 'service-modal') closeServiceModal();
+            if (event.target.id === 'product-modal') closeProductModal();
+            if (event.target.id === 'booking-modal') closeBookingForm();
+            if (event.target.id === 'order-modal') closeOrderForm();
+        }
+    </script>
+</body>
+</html>
